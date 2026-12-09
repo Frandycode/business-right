@@ -8,7 +8,7 @@
 "use strict";
 const {VERIFIED,REPORT_EMAIL,STATES,CODE_OF,STATE_OF,TYPES,SHORT,WHERE,REACH,LETTER_TYPES,LETTER_FIELDS,LLC,docNameEn,NEXUS,ZIP3,ZIP_EXCEPTIONS}=SR.data;
 const KEY="biz-starter-guide-v2";
-const LANG_KEY="strike-right-lang";
+const LANG_KEY="businessright-lang";
 const ES=window.SR_ES||null;
 const $=s=>document.querySelector(s);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

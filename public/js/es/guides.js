@@ -2,7 +2,7 @@
    Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
    Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
    Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-   Project: Strike Right — Spanish (Español): Guides page text (structures, funding, FAQ)
+   Project: BusinessRight — Spanish (Español): Guides page text (structures, funding, FAQ)
 */
 (function(E){
 "use strict";
@@ -43,7 +43,7 @@ Object.assign(E.html,{
   "fq.q7":"¿Debo abrir una cuenta bancaria separada?","fq.a7":"Sí. Mantener separado el dinero del negocio facilita mucho los impuestos y, en una LLC o corporación, ayuda a proteger la responsabilidad limitada.",
   "fq.q8":"¿Cómo protejo el nombre de mi negocio?","fq.a8":`Registrarse en su estado impide que otra compañía registre el mismo nombre allí, pero no es una marca registrada. Busque en la base de datos federal de marcas antes de invertir en un nombre, logotipo o dominio. <a href="https://www.uspto.gov/trademarks/search" target="_blank" rel="noopener">Búsqueda de marcas de la USPTO ↗</a>`,
   "fq.q9":"¿Quién es dueño del código, los diseños o el contenido que alguien crea para mí?","fq.a9":"Sin un acuerdo escrito que ceda los derechos a su negocio, un trabajador independiente o contratista por lo general conserva los derechos de autor de lo que crea. Use un contrato escrito con una cláusula de cesión de propiedad intelectual con cualquiera que cree su producto, logotipo o contenido.",
-  "fq.disclaimer":"Strike Right es información general, no asesoría legal, fiscal ni financiera. Los programas, tarifas y reglas cambian, así que confirme los detalles con la oficina oficial o con un asesor calificado antes de depender de ellos.",
+  "fq.disclaimer":"BusinessRight es información general, no asesoría legal, fiscal ni financiera. Los programas, tarifas y reglas cambian, así que confirme los detalles con la oficina oficial o con un asesor calificado antes de depender de ellos.",
   "gd.kicker":"Decidir, financiar y planear","gd.h1":"Guías","gd.lead":"Estructuras de negocio, una escalera de financiamiento realista con preguntas para cualquier programa, y respuestas claras a preguntas frecuentes.","gd.j1":"Estructuras","gd.j2":"Financiamiento","gd.j3":"Preguntas frecuentes"
 });
 
