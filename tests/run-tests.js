@@ -204,8 +204,8 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     out(await page.locator(".card h3:text-is('Texas Alcoholic Beverage Commission')").count() === 0, "TABC is hidden for software");
     const fresh = await page.$$eval(".group .fresh", f => f.map(x => x.textContent));
     out(fresh.length === 2 && fresh.every(f => f.includes("Last verified: October 2026") && f.includes("Report outdated info")), "Dallas and Texas groups show Last verified + report link");
-    const mail = await page.$eval(".group .fresh a", a => a.map(x => new URL(x.href)));
-    out(mail.length > 0 && mail[0].pathname === "/report/" && mail[0].searchParams.get("state") === "Texas", "Report link opens contextual form for Texas");
+    const mail = await page.$eval(".group .fresh a", a => a.map(x => ({pathname: new URL(x.href).pathname, state: new URL(x.href).searchParams.get("state")})));
+    out(mail.length > 0 && mail[0].pathname === "/report/" && mail[0].state === "Texas", "Report link opens contextual form for Texas");
     await clean(page, "Groups"); await ctx.close();
   }
 
@@ -230,7 +230,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     const card = await txt(page, "#llcCard");
     out(card.includes("Certificate of Formation") && card.includes("$300") && card.includes("$500,000 in sales"), "LLC card shows Texas document, fee and nexus");
     const fresh = await txt(page, '[data-fresh="llc"]');
-    out(fresh.includes("Last verified: October 2026") && fresh.includes("Report outdated info"), "LLC section shows Last verified and the report address");
+    out(fresh.includes("Last verified: October 2026") && fresh.includes("Report outdated info"), "LLC section shows Last verified and the report link");
     await page.click("#llc summary");
     const first = () => page.$eval("#llcTable tbody tr th", t => t.textContent);
     eq(await first(), "Alabama", "Table starts sorted by state");
@@ -940,11 +940,36 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
       const r = await page.request.get(BASE + new URL(l).pathname + new URL(l).search, { maxRedirects: 0 });
       if (r.status() !== 200 || r.headers()["x-robots-tag"]) out(false, `Sitemap URL ${l} is a 200 without noindex (got ${r.status()})`);
     }
-    out(locs.length === 18, `Every sitemap URL is a real, indexable page (${locs.length} checked)`);
+    out(locs.length === 20, `Every sitemap URL is a real, indexable page (${locs.length} checked)`);
     await ctx.close();
   }
 
-  /* 35. Shared header, nav and footer markup is identical on all ten HTML files */
+
+  /* 35. Report information without GitHub credentials */
+  {
+    const { ctx, page } = await open(browser, { url: "/llc/?lang=es" });
+    const reportHref = await page.locator('[data-fresh="llc"] a').getAttribute("href");
+    out(reportHref.startsWith("/report/?") && new URL(reportHref, BASE).searchParams.get("lang") === "es", "LLC report link preserves Spanish locale");
+    await page.click('[data-fresh="llc"] a');
+    await page.waitForURL(/\/report\//);
+    eq(await txt(page, "h1"), "Informe de información desactualizada", "Report form is translated to Spanish");
+    eq(await page.inputValue("#reportSection"), "LLC by state", "Report link prefills source topic");
+    out((await page.inputValue("#reportPage")).startsWith("https://businessright.app/llc/"), "Report link prefills canonical source page");
+    await page.fill("#reportExisting", "La tarifa ya no es correcta.");
+    await page.fill("#reportSource", "https://www.sos.ok.gov/");
+    await page.click("#reportForm button[type=submit]");
+    out(await page.isVisible("#reportResult"), "Report becomes a reviewable draft instead of silently sending");
+    const details = await page.inputValue("#reportCopy");
+    out(details.includes("La tarifa ya no es correcta.") && details.includes("https://www.sos.ok.gov/"), "Report draft includes user claims and official source");
+    const mail = await page.getAttribute("#reportMailLink", "href");
+    out(mail.startsWith("mailto:") && decodeURIComponent(mail).includes("La tarifa ya no es correcta."), "Email handoff is explicit");
+    await page.fill("#reportPage", "https://other.example/");
+    await page.click("#reportForm button[type=submit]");
+    out(!(await page.$eval("#reportPage", x => x.validity.valid)), "Unrelated external page URL is rejected");
+    await clean(page, "Report form"); await ctx.close();
+  }
+
+  /* 36. Shared header, nav and footer markup is identical on all ten HTML files */
   {
     const files = ["index.html", ...["checklist", "help", "llc", "selling", "grow", "letters", "guides", "about"].map(d => d + "/index.html"), "404.html"];
     const parts = html => {
