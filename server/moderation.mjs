@@ -83,7 +83,10 @@ export async function moderationApi(req,env,path){
     if(!previous||previous.status!=="verified")return reply({error:"state_conflict"},409);
     if(!previous.reviewer_id||previous.reviewer_id===moderator.email)return reply({error:"independent_approval_required"},403);
   }
-  const update=env.REPORTS_DB.prepare("UPDATE reports SET status=?,updated_at=?,reviewer_id=?,reviewer_notes=?,linked_issue_url=COALESCE(?,linked_issue_url),linked_pr_url=COALESCE(?,linked_pr_url) WHERE id=? AND status=?").bind(status,at,moderator.email,note.trim(),issueUrl,prUrl,id,expectedStatus);
+  const sql="UPDATE reports SET status=?,updated_at=?,reviewer_id=?,reviewer_notes=?,linked_issue_url=COALESCE(?,linked_issue_url),linked_pr_url=COALESCE(?,linked_pr_url) WHERE id=? AND status=?"+(status==="approved"?" AND reviewer_id<>?":"");
+  const params=[status,at,moderator.email,note.trim(),issueUrl,prUrl,id,expectedStatus];
+  if(status==="approved")params.push(moderator.email);
+  const update=env.REPORTS_DB.prepare(sql).bind(...params);
   const event=env.REPORTS_DB.prepare("INSERT INTO report_events (report_id,at,actor_id,action,from_status,to_status,internal_note) SELECT ?,?,?,?,?,?,? WHERE changes()=1").bind(id,at,moderator.email,"status_changed",expectedStatus,status,note.trim());
   const results=await env.REPORTS_DB.batch([update,event]);
   if(results[0]?.meta?.changes!==1)return reply({error:"state_conflict"},409);
