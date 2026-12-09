@@ -21,7 +21,7 @@ Describe the user-facing change and link the relevant issue (e.g., `Closes #123`
 - **Exceptions / eligibility / uncertainty:**
 - **Affected page(s) and languages:**
 
-Review [CONTENT_STANDARDS.md](../CONTENT_STANDARDS.md) for evidence requirements. Do not guess missing values.
+Review [CONTENT_STANDARDS.md](CONTENT_STANDARDS.md) for evidence requirements. Do not guess missing values.
 
 ## Testing and review
 
