@@ -2,7 +2,7 @@
    Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
    Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
    Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-   Project: Strike Right — headless browser tests for the multi-page site (Playwright + axe)
+   Project: BusinessRight — headless browser tests for the multi-page site (Playwright + axe)
 
    Needs: npm install (in tests/), and the site served by wrangler:
      cd .. && tests/node_modules/.bin/wrangler dev --config wrangler.jsonc --port 8787
@@ -343,7 +343,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     const enLabels = await page.$$eval(".item label", l => l.map(x => x.textContent));
     await page.click('[data-lang-set="es"]');
     eq(await page.getAttribute("html", "lang"), "es", "html lang is es");
-    eq(await page.title(), "Lista para empezar · Strike Right", "Page title is Spanish");
+    eq(await page.title(), "Lista para empezar · BusinessRight", "Page title is Spanish");
     eq(JSON.stringify(await ids(page)), JSON.stringify(enIds), "Same checklist items in Spanish");
     const esLabels = await page.$$eval(".item label", l => l.map(x => x.textContent));
     const same = esLabels.filter((l, i) => l === enLabels[i]);
@@ -375,7 +375,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     await page.reload({ waitUntil: "networkidle" });
     eq(await page.getAttribute("html", "lang"), "es", "Spanish persists after reload");
     await page.click('[data-lang-set="en"]');
-    eq(await txt(page, "h1"), "About Strike Right", "Back to English");
+    eq(await txt(page, "h1"), "About BusinessRight", "Back to English");
     out(!page.url().includes("lang="), "lang removed from URL in English");
     await clean(page, "Language"); await ctx.close();
     const fresh = await open(browser, { url: "/guides/?lang=es" });
@@ -466,7 +466,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
   {
     const { ctx, page } = await open(browser);
     const titles = new Set();
-    const want = { "/": "Strike Right · Start your business the right way", "/checklist/": "Starting checklist · Strike Right", "/help/": "Free help · Strike Right", "/llc/": "LLC by state · Strike Right", "/selling/": "Selling across states · Strike Right", "/grow/": "Get known · Strike Right", "/letters/": "Letters · Strike Right", "/guides/": "Guides · Strike Right", "/about/": "About · Strike Right" };
+    const want = { "/": "BusinessRight · Start your business the right way", "/checklist/": "Starting checklist · BusinessRight", "/help/": "Free help · BusinessRight", "/llc/": "LLC by state · BusinessRight", "/selling/": "Selling across states · BusinessRight", "/grow/": "Get known · BusinessRight", "/letters/": "Letters · BusinessRight", "/guides/": "Guides · BusinessRight", "/about/": "About · BusinessRight" };
     for (const p of PAGES) {
       await go(page, p);
       const h = await page.evaluate(() => ({ title: document.title, desc: document.querySelector('meta[name=description]').content, canon: document.querySelector('link[rel=canonical]').href,
@@ -835,7 +835,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     const r = await page.goto(BASE + "/no/such/page", { waitUntil: "networkidle" });
     eq(r.status(), 404, "Unknown paths return HTTP 404");
     const d = await page.evaluate(() => ({ title: document.title, h1: document.querySelector("h1").textContent, home: !!document.querySelector('main a.btn[href="/"]'), robots: document.querySelector('meta[name=robots]').content, nav: !!document.querySelector("#navlinks"), foot: !!document.querySelector("footer .credits") }));
-    out(d.title === "Page not found · Strike Right" && d.h1 === "We couldn't find that page" && d.home && d.robots === "noindex" && d.nav && d.foot, "404 page uses the site design, links home and is noindex");
+    out(d.title === "Page not found · BusinessRight" && d.h1 === "We couldn't find that page" && d.home && d.robots === "noindex" && d.nav && d.foot, "404 page uses the site design, links home and is noindex");
     await clean(page, "404"); await ctx.close();
   }
 
@@ -871,7 +871,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
   /* 32. Language persists across pages when it came from ?lang= (fresh browser, real link clicks) */
   {
     const { ctx, page } = await open(browser, { url: "/llc/?lang=es" });
-    const isEs = async where => { const r = await page.evaluate(() => ({ lang: document.documentElement.lang, nav: document.querySelector('#navlinks a[href="/help/"]').textContent, stored: localStorage.getItem("strike-right-lang") }));
+    const isEs = async where => { const r = await page.evaluate(() => ({ lang: document.documentElement.lang, nav: document.querySelector('#navlinks a[href="/help/"]').textContent, stored: localStorage.getItem("businessright-lang") }));
       out(r.lang === "es" && r.nav === "Ayuda gratuita" && r.stored === "es", `Spanish persists: ${where} (${new URL(page.url()).pathname})`); };
     await isEs("start at /llc/?lang=es");
     await page.click('#navlinks a[href="/help/"]'); await page.waitForURL(/\/help\//); await page.waitForLoadState("networkidle"); await isEs("nav link to Free help");
@@ -881,13 +881,13 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     await page.click('.start-grid a[href="/letters/"]'); await page.waitForURL(/\/letters\//); await page.waitForLoadState("networkidle"); await isEs("Home card to Letters");
     await page.click('footer a[href="/guides/"]'); await page.waitForURL(/\/guides\//); await page.waitForLoadState("networkidle"); await isEs("footer link to Guides");
     await go(page, "/selling/?lang=en");
-    const isEn = async where => { const r = await page.evaluate(() => ({ lang: document.documentElement.lang, nav: document.querySelector('#navlinks a[href="/help/"]').textContent, stored: localStorage.getItem("strike-right-lang") }));
+    const isEn = async where => { const r = await page.evaluate(() => ({ lang: document.documentElement.lang, nav: document.querySelector('#navlinks a[href="/help/"]').textContent, stored: localStorage.getItem("businessright-lang") }));
       out(r.lang === "en" && r.nav === "Free help" && r.stored === "en", `English persists: ${where} (${new URL(page.url()).pathname})`); };
     await isEn("?lang=en switches back");
     await page.click('#navlinks a[href="/checklist/"]'); await page.waitForURL(/\/checklist\//); await page.waitForLoadState("networkidle"); await isEn("nav link after ?lang=en");
     await page.click(".pager a.next"); await page.waitForURL(/\/help\//); await page.waitForLoadState("networkidle"); await isEn("next card after ?lang=en");
     await go(page, "/about/?lang=fr");
-    eq(await page.evaluate(() => [document.documentElement.lang, localStorage.getItem("strike-right-lang")].join(",")), "en,en", "An unsupported ?lang= is ignored and doesn't change the saved choice");
+    eq(await page.evaluate(() => [document.documentElement.lang, localStorage.getItem("businessright-lang")].join(",")), "en,en", "An unsupported ?lang= is ignored and doesn't change the saved choice");
     await clean(page, "Language persistence"); await ctx.close();
   }
 

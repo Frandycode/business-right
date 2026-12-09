@@ -1,7 +1,7 @@
 {
-  "name": "strike-right-tests",
+  "name": "businessright-tests",
   "private": true,
-  "description": "Strike Right test and build tooling (never deployed)",
+  "description": "BusinessRight test and build tooling (never deployed)",
   "scripts": {
     "og": "node tools/render-og.js",
     "test": "node run-tests.js",

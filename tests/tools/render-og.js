@@ -2,7 +2,7 @@
    Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
    Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
    Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-   Project: Strike Right — renders tools/og-image.svg to public/og-image.png (1200×630) with headless Chromium
+   Project: BusinessRight — renders tools/og-image.svg to public/og-image.png (1200×630) with headless Chromium
 */
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
