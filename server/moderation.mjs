@@ -33,7 +33,7 @@ export async function verifyModerator(req,env){
   return await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(segments[2]),data)?{email:body.email.toLowerCase()}:null;
  }catch{return null}
 }
-const FIELDS="id,received_at,updated_at,status,type,page,section,jurisdiction,problem,correction,source,language,reviewer_id,reviewer_notes,linked_issue_url,linked_pr_url";
+const FIELDS="id,received_at,updated_at,closed_at,status,type,page,section,jurisdiction,problem,correction,source,language,reviewer_id,reviewer_notes,linked_issue_url,linked_pr_url";
 const validId=v=>/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
 export async function moderationApi(req,env,path){
  if(!env.REPORTS_DB||!env.ACCESS_TEAM_DOMAIN||!env.ACCESS_APP_AUD||!env.REPORT_MODERATOR_EMAILS)return reply({error:"unavailable"},503);
@@ -83,8 +83,9 @@ export async function moderationApi(req,env,path){
     if(!previous||previous.status!=="verified")return reply({error:"state_conflict"},409);
     if(!previous.reviewer_id||previous.reviewer_id===moderator.email)return reply({error:"independent_approval_required"},403);
   }
-  const sql="UPDATE reports SET status=?,updated_at=?,reviewer_id=?,reviewer_notes=?,linked_issue_url=COALESCE(?,linked_issue_url),linked_pr_url=COALESCE(?,linked_pr_url) WHERE id=? AND status=?"+(status==="approved"?" AND reviewer_id<>?":"");
-  const params=[status,at,moderator.email,note.trim(),issueUrl,prUrl,id,expectedStatus];
+  const terminal=["published","duplicate","rejected"].includes(status);
+  const sql="UPDATE reports SET status=?,updated_at=?,closed_at=?,reviewer_id=?,reviewer_notes=?,linked_issue_url=COALESCE(?,linked_issue_url),linked_pr_url=COALESCE(?,linked_pr_url) WHERE id=? AND status=?"+(status==="approved"?" AND reviewer_id<>?":"");
+  const params=[status,at,terminal?at:null,moderator.email,note.trim(),issueUrl,prUrl,id,expectedStatus];
   if(status==="approved")params.push(moderator.email);
   const update=env.REPORTS_DB.prepare(sql).bind(...params);
   const event=env.REPORTS_DB.prepare("INSERT INTO report_events (report_id,at,actor_id,action,from_status,to_status,internal_note) SELECT ?,?,?,?,?,?,? WHERE changes()=1").bind(id,at,moderator.email,"status_changed",expectedStatus,status,note.trim());
