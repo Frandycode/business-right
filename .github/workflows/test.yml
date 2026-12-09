@@ -15,7 +15,7 @@ permissions:
 jobs:
   test:
     name: Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       CI: 'true'
@@ -44,13 +44,7 @@ jobs:
 
       - name: Install Chromium and system dependencies
         working-directory: tests
-        run: |
-          for attempt in 1 2 3; do
-            npx --no-install playwright install chromium && exit 0
-            echo "Chromium download failed (attempt $attempt); retrying..."
-            sleep 5
-          done
-          exit 1
+        run: npx --no-install playwright install --with-deps chromium
 
       - name: Start local Worker and wait for readiness
         shell: bash
