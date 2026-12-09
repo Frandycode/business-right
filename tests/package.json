@@ -9,7 +9,7 @@
     "test:log": "node run-tests.js --log results/run.txt",
     "test:exitcheck": "node check-exit-code.js",
     "test:brand": "node check-brand-name.js",
-    "test:reports": "node --test report-worker.test.mjs"
+    "test:reports": "node --test report-worker.test.mjs moderation.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
