@@ -1,0 +1,53 @@
+name: "State or local requirement update"
+description: "Propose an update to a business filing, tax, licensing, permit or deadline rule."
+title: "[Jurisdiction]: "
+body:
+  - type: input
+    id: jurisdiction
+    attributes:
+      label: State, county, city or federal agency
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Requirement category
+      options:
+        - Business formation or filing fees
+        - Licensing or permits
+        - Sales and other taxes
+        - Employment or labor
+        - Deadlines or renewals
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Exact existing rule and proposed update
+    validations:
+      required: true
+  - type: input
+    id: agency
+    attributes:
+      label: Official agency source and relevant section
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Verification date (YYYY-MM-DD)
+    validations:
+      required: true
+  - type: input
+    id: effective
+    attributes:
+      label: Effective date (or "not stated")
+    validations:
+      required: true
+  - type: textarea
+    id: exceptions
+    attributes:
+      label: Exceptions, eligibility, affected BusinessRight pages and languages
+    validations:
+      required: false

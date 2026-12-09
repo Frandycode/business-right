@@ -1,0 +1,37 @@
+name: "Bug report"
+description: "Report a problem with BusinessRight's website or functionality."
+title: "[Bug]: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or route
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device and language
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: "Do not include personal data, account credentials, or exploit details. For exploitable vulnerabilities use SECURITY.md."

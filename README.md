@@ -100,6 +100,10 @@ The GitHub Actions workflow runs tests on every pull request and push to `main`,
 
 Unknown paths are served `public/404.html` with HTTP status 404 (`not_found_handling: "404-page"` in `wrangler.jsonc`). When the error page itself is requested directly (`/404`, or `/404.html`, which redirects to `/404`), Cloudflare serves it with status 200. So it is kept out of search another way: the page carries `<meta name="robots" content="noindex">`, `_headers` adds `X-Robots-Tag: noindex` for `/404` and `/404.html`, and it is not listed in `sitemap.xml`.
 
+## Contribute to BusinessRight
+
+We welcome developers, business-information researchers, founders, translators, and subject-matter reviewers. **You do not need coding experience to report an outdated rule or missing resource.** Start with [Contributing](CONTRIBUTING.md), review our [Content Standards](CONTENT_STANDARDS.md), or open a GitHub Issue using one of the guided forms. Every regulatory update needs an official source and a verification date. Pull requests go through tests and independent review before publication. See [community roles](.github/CONTRIBUTOR_ROLES.md), our [Code of Conduct](CODE_OF_CONDUCT.md), and [Security Policy](SECURITY.md).
+
 ## Branch workflow
 
 Feature branch → full tests → Independent review until CLEAR → pull request → merge to `main` deploys automatically once Workers Builds is connected.

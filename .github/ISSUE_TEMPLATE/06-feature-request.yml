@@ -1,0 +1,28 @@
+name: "Feature request"
+description: "Suggest an improvement for business owners using the app."
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What user problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Suggested improvement
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or existing solutions
+    validations:
+      required: false
+  - type: textarea
+    id: scope
+    attributes:
+      label: Accessibility, English/Spanish, privacy, and content accuracy considerations
+    validations:
+      required: false

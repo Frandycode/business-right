@@ -1,0 +1,29 @@
+name: "Spanish translation correction"
+description: "Improve a Spanish translation while preserving the original meaning."
+title: "[Español]: "
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Affected page or file
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Existing English and Spanish text
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed Spanish wording and why
+    validations:
+      required: true
+  - type: textarea
+    id: accuracy
+    attributes:
+      label: Regulatory terms, dates or warnings to preserve
+      description: "Where the passage states a legal rule, link its official source."
+    validations:
+      required: false
