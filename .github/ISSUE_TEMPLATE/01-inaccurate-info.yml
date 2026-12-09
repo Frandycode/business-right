@@ -1,0 +1,64 @@
+name: "Incorrect or outdated information"
+description: "Report information that may be wrong or no longer current."
+title: "[Accuracy]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for improving BusinessRight. Please cite an **official source** and never include personal documents or account details."
+  - type: input
+    id: location
+    attributes:
+      label: BusinessRight page or URL
+      placeholder: "https://businessright.app/llc/"
+    validations:
+      required: true
+  - type: input
+    id: jurisdiction
+    attributes:
+      label: Jurisdiction
+      description: "Federal, state, county, city or named program."
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: Current information
+      description: "Quote the exact BusinessRight statement or explain the inaccurate value."
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official supporting source
+      placeholder: "https://official-agency.example/..."
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date checked (YYYY-MM-DD)
+    validations:
+      required: true
+  - type: textarea
+    id: dates
+    attributes:
+      label: Effective date, exceptions and uncertainty
+      description: "Distinguish checked date from when a rule takes effect."
+    validations:
+      required: false
+  - type: dropdown
+    id: language
+    attributes:
+      label: Affected language(s)
+      options:
+        - English
+        - Spanish
+        - Both
+    validations:
+      required: true
