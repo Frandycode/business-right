@@ -2,7 +2,7 @@
    Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
    Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
    Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-   Project: Strike Right — proves "npm run test:log" reports a failing run with a non-zero exit code
+   Project: BusinessRight — proves "npm run test:log" reports a failing run with a non-zero exit code
 
    Run with the server NOT running:   npm run test:exitcheck
    It runs "npm run test:log", which must fail at startup, then checks the exit status and results/run.txt.
