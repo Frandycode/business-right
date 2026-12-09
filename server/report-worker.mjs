@@ -46,11 +46,24 @@ async function intake(request,env) {
   if(!Number.isFinite(size)||size>8192) return json({error:"payload_too_large"},413);
   const ip=request.headers.get("cf-connecting-ip");
   if(!ip) return json({error:"temporarily_unavailable"},503);
-  const limit=await env.REPORTS_RATE_LIMITER.limit({key:ip});
+  let limit;
+  try {limit=await env.REPORTS_RATE_LIMITER.limit({key:ip})} catch {return json({error:"temporarily_unavailable"},503)}
   if(!limit.success) return json({error:"rate_limited"},429,{"retry-after":"60"});
   let text;
-  try {text=await request.text()} catch {return json({error:"invalid_request"},400)}
-  if(new TextEncoder().encode(text).length>8192) return json({error:"payload_too_large"},413);
+  try {
+    if(!request.body) return json({error:"invalid_request"},400);
+    const reader=request.body.getReader();
+    const decoder=new TextDecoder("utf-8",{fatal:true});
+    let length=0,parts="";
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      length+=value.byteLength;
+      if(length>8192){await reader.cancel();return json({error:"payload_too_large"},413)}
+      parts+=decoder.decode(value,{stream:true});
+    }
+    text=parts+decoder.decode();
+  } catch {return json({error:"invalid_request"},400)}
   let data;
   try {data=JSON.parse(text)} catch{return json({error:"invalid_json"},400)}
   const record=validateReport(data);
