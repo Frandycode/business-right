@@ -22,7 +22,7 @@
   }],
   "ratelimits": [{
     "name": "REPORTS_RATE_LIMITER",
-    "namespace_id": "10017",
+    "namespace_id": "REPLACE_WITH_UNIQUE_POSITIVE_INTEGER",
     "simple": {"limit": 5, "period": 60}
   }],
   "vars": {
