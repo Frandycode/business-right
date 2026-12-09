@@ -127,6 +127,13 @@ function planQuery(){
   return p.toString().replace(/%2C/gi,",");
 }
 function writeURL(){
+  if(location.pathname==="/report/"){
+    const context=new URLSearchParams(location.search);
+    if(LANG==="es")context.set("lang","es");else context.delete("lang");
+    const next=location.pathname+(context.toString()?"?"+context:"")+location.hash;
+    if(next!==location.pathname+location.search+location.hash){try{history.replaceState(null,"",next)}catch(e){}}
+    return;
+  }
   const q=planQuery(),next=location.pathname+(q?"?"+q:"")+location.hash;
   if(next!==location.pathname+location.search+location.hash){try{history.replaceState(null,"",next)}catch(e){}}
 }
