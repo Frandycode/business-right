@@ -2,7 +2,7 @@
    Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
    Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
    Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-   Project: Strike Right — shared data: states, business types, LLC rules, sales tax nexus, ZIP ranges
+   Project: BusinessRight — shared data: states, business types, LLC rules, sales tax nexus, ZIP ranges
 */
 (function(SR){
 "use strict";

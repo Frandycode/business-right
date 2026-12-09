@@ -2,12 +2,12 @@
 Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
 Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
 Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-Project: Strike Right — repository guide
+Project: BusinessRight — repository guide
 -->
 
-# Strike Right
+# BusinessRight
 
-Strike Right is a free, multi-page guide to starting a business in any U.S. state. It provides a tailored checklist, state LLC fees and requirements, sales-tax nexus guidance, business resources, letter templates and funding information in English and Spanish. Choices, checkmarks and letter drafts are saved in the visitor's browser.
+BusinessRight is a free, multi-page guide to starting a business in any U.S. state. It provides a tailored checklist, state LLC fees and requirements, sales-tax nexus guidance, business resources, letter templates and funding information in English and Spanish. Choices, checkmarks and letter drafts are saved in the visitor's browser.
 
 Live site: **https://strikeright.app**
 
@@ -108,10 +108,14 @@ Protect `main` by requiring a pull request and the `Tests` status check, and blo
 
 ## License
 
-The source code is licensed under the [MIT License](LICENSE). The Strike Right name and step-check logo are not licensed for reuse.
+The source code is licensed under the [MIT License](LICENSE). The BusinessRight name and step-check logo are not licensed for reuse.
 
 ## Credits
 
-Strike Right created by Frandy Slueue, a production of CodeBreeder LLC.
+BusinessRight created by Frandy Slueue, a production of CodeBreeder LLC.
 
 © 2026 CodeBreeder LLC. All Rights Reserved.
+
+## Rebranding note
+
+The public-facing app is **BusinessRight** (formerly Strike Right). The legacy domain `strikeright.app`, Cloudflare Worker identifier `strike-right`, and GitHub repository path are retained during migration to avoid disrupting production. Update the canonical domain and deploy configuration after confirming the final BusinessRight hostname and configuring redirects. The browser's existing language/local-storage keys are deliberately preserved for compatibility.
