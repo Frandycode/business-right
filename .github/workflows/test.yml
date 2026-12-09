@@ -44,7 +44,13 @@ jobs:
 
       - name: Install Chromium and system dependencies
         working-directory: tests
-        run: npx --no-install playwright install --with-deps chromium
+        run: |
+          for attempt in 1 2 3; do
+            npx --no-install playwright install chromium && exit 0
+            echo "Chromium download failed (attempt $attempt); retrying..."
+            sleep 5
+          done
+          exit 1
 
       - name: Start local Worker and wait for readiness
         shell: bash
