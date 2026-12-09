@@ -1,4 +1,5 @@
-import { moderationApi } from "./moderation.mjs";
+import { moderationApi,verifyModerator } from "./moderation.mjs";
+import { moderatorDashboard } from "./moderator-dashboard.mjs";
 // BusinessRight: private, anonymous intake. This is staged code; no production binding is enabled.
 export const allowedTypes = new Set(["outdated","resource","link","translation","other"]);
 const within = (s,max) => typeof s==="string" && s.length<=max && !/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(s);
@@ -86,6 +87,12 @@ async function intake(request,env) {
 export default {
  async fetch(request,env) {
   const u=new URL(request.url);
+  if(u.pathname==="/admin/reports/" || u.pathname==="/admin/reports") {
+    if(request.method!=="GET") return json({error:"method_not_allowed"},405);
+    if(!env.REPORTS_DB) return json({error:"unavailable"},503);
+    const identity=await verifyModerator(request,env);
+    return identity?moderatorDashboard():json({error:"unauthorized"},401);
+  }
   if(u.pathname.startsWith("/api/admin/")) return moderationApi(request,env,u.pathname);
   if(u.pathname==="/api/reports") {
     if(request.method!=="POST") return json({error:"method_not_allowed"},405,{"allow":"POST"});
