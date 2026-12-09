@@ -96,7 +96,7 @@ const locale=()=>LANG==="es"?"es-US":"en-US";
 function monthText(ym){const [y,m]=ym.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString(locale(),{month:"long",year:"numeric"})}
 /* "Last verified" line opens a context-aware report page. */
 function freshHTML(section,key,state){
-  const params=new URLSearchParams({page:location.origin+location.pathname,section});
+  const params=new URLSearchParams({page:"https://businessright.app"+location.pathname,section});
   if(state)params.set("state",state);
   if(LANG==="es")params.set("lang","es");
   return `<span>${u("verified")} <span class="when">${monthText(VERIFIED[key])}</span></span><a href="/report/?${params.toString()}">${u("report")}</a>`;
