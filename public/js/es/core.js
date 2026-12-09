@@ -68,7 +68,7 @@ const html={
   "lt.copy":"Copiar carta","lt.copyEmail":"Copiar como correo","lt.clear":"Borrar campos",
   "lt.note":"Los espacios en blanco aparecen entre [corchetes] hasta que los complete. Las cartas de intención se redactan como no vinculantes; haga revisar cualquier documento vinculante por un abogado o una clínica legal gratuita.",
   "ft.p":"Una guía gratuita para empezar cualquier tipo de negocio en cualquier estado de EE. UU. Empiece con asesoría gratuita, confirme las reglas donde vive y gaste con cuidado.",
-  "ft.guide":"Guía","ft.official":"Recursos oficiales","ft.sba":"Guía de negocios de la SBA ↗","ft.ein":"IRS: EIN gratuito ↗","ft.nass":"Oficinas de registro estatales ↗","ft.sbdc":"Encuentre su SBDC ↗",
+  "ft.guide":"Guía","ft.official":"Recursos oficiales","ft.report":"Informar de datos desactualizados","ft.sba":"Guía de negocios de la SBA ↗","ft.ein":"IRS: EIN gratuito ↗","ft.nass":"Oficinas de registro estatales ↗","ft.sbdc":"Encuentre su SBDC ↗",
   "nv.home":"Inicio","nv.selling":"Vender","nv.lettersShort":"Cartas","nv.guides":"Guías",
   "skip":"Saltar al contenido","mn.menu":"Menú","pp.title":"Su negocio","pp.note":"Los cambios se aplican de inmediato en todas las páginas. Solo se guardan en este navegador.","pp.done":"Listo","pp.edit":"Editar",
   "pg.prev":"← Anterior","pg.next":"Siguiente →",

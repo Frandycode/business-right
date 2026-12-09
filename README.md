@@ -16,6 +16,7 @@ Primary domain: **https://businessright.app** (bound to the existing `business-r
 ```text
 public/                     Deployable static assets only
   index.html                Home: tailoring form, progress and Start here cards
+  report/                   Report outdated information (no GitHub account needed)
   checklist/ help/ llc/ selling/ grow/ letters/ guides/ about/
                             One index.html per page, served at clean URLs (/llc/ …)
   404.html                  Not-found page (wrangler not_found_handling)
@@ -123,3 +124,11 @@ BusinessRight created by Frandy Slueue, a production of CodeBreeder LLC.
 ## Rebranding note
 
 The public-facing app is **BusinessRight**. Its sole designated public domain is **`businessright.app`**, reflected in page metadata, sitemap, robots.txt and tests. The previously used domain belongs to a separate, currently unused project. It must not redirect to BusinessRight or be associated with this application. The current GitHub repository path still reflects its historic name. The Cloudflare Worker remains named `business-right` to match its existing production deployment; the browser language key is now `businessright-lang`.
+
+## Reporting inaccurate or outdated information
+
+Visitors can use the bilingual [report page](https://businessright.app/report/) without GitHub. Section-specific **Report outdated info** links prefill the affected page, topic and jurisdiction. The form runs locally and **prepares an email draft**, but does not automatically send or store a report. The visitor must use their own email application to send it. The report UI also exposes the prepared text for copying when no mail client is installed. GitHub contributors can continue using the structured [issue forms](https://github.com/Frandycode/business-right/issues/new/choose).
+
+**Operational limitation:** Reports only reach maintainers when the visitor sends the email. The email address is visible to the user and the submission includes only the fields the visitor enters. A future server-backed, no-email-client form would need a secure endpoint, rate limiting and abuse controls; this release deliberately avoids introducing those infrastructure requirements.
+
+After renaming the repository from its previous slug to `Frandycode/business-right`, verify Cloudflare Workers Builds GitHub linkage before deploying. The existing Cloudflare Worker name stays `business-right` and the custom domain stays `businessright.app`.
