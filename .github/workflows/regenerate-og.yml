@@ -4,6 +4,7 @@ on:
     branches: [rebrand/businessright]
     paths:
       - .github/workflows/regenerate-og.yml
+      - tests/tools/og-image.svg
 permissions:
   contents: write
 jobs:
