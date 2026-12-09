@@ -71,12 +71,18 @@ export async function moderationApi(req,env,path){
  if(!body||typeof body!=="object"||Array.isArray(body))return reply({error:"invalid_data"},400);
  const {status,expectedStatus,note="",issueUrl=null,prUrl=null}=body;
  if(!Object.hasOwn(TRANSITIONS,status)||!Object.hasOwn(TRANSITIONS,expectedStatus)||!canTransition(expectedStatus,status)||
-    typeof note!=="string"||note.length>1000||/[\u0000-\u001f]/.test(note))return reply({error:"invalid_transition"},409);
+    typeof note!=="string"||note.length>1000||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(note))return reply({error:"invalid_transition"},409);
  if(["duplicate","rejected","verified","approved","published"].includes(status)&&!note.trim())return reply({error:"note_required"},400);
  const urlOK=v=>v===null||typeof v==="string"&&/^https:\/\/github\.com\/Frandycode\/business-right\/(issues|pull)\/\d+$/.test(v);
  if(!urlOK(issueUrl)||!urlOK(prUrl)||status==="published"&&!prUrl)return reply({error:"invalid_link"},400);
  const at=new Date().toISOString();
  try{
+  // Require a different moderator to approve information verified by a reviewer.
+  if(status==="approved"){
+    const previous=await env.REPORTS_DB.prepare("SELECT reviewer_id,status FROM reports WHERE id=?").bind(id).first();
+    if(!previous||previous.status!=="verified")return reply({error:"state_conflict"},409);
+    if(!previous.reviewer_id||previous.reviewer_id===moderator.email)return reply({error:"independent_approval_required"},403);
+  }
   const update=env.REPORTS_DB.prepare("UPDATE reports SET status=?,updated_at=?,reviewer_id=?,reviewer_notes=?,linked_issue_url=COALESCE(?,linked_issue_url),linked_pr_url=COALESCE(?,linked_pr_url) WHERE id=? AND status=?").bind(status,at,moderator.email,note.trim(),issueUrl,prUrl,id,expectedStatus);
   const event=env.REPORTS_DB.prepare("INSERT INTO report_events (report_id,at,actor_id,action,from_status,to_status,internal_note) SELECT ?,?,?,?,?,?,? WHERE changes()=1").bind(id,at,moderator.email,"status_changed",expectedStatus,status,note.trim());
   const results=await env.REPORTS_DB.batch([update,event]);
