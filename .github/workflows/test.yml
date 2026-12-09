@@ -42,6 +42,10 @@ jobs:
         working-directory: tests
         run: npm run test:brand
 
+      - name: Test report intake validators
+        working-directory: tests
+        run: npm run test:reports
+
       - name: Install Chromium and system dependencies
         working-directory: tests
         run: npx --no-install playwright install --with-deps chromium
