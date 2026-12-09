@@ -1,0 +1,42 @@
+name: Regenerate BusinessRight OG image
+on:
+  push:
+    branches: [rebrand/businessright]
+    paths:
+      - .github/workflows/regenerate-og.yml
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    if: github.repository == 'Frandycode/strike_right'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: rebrand/businessright
+          persist-credentials: true
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Install dependencies
+        working-directory: tests
+        run: npm ci
+      - name: Install Chromium
+        working-directory: tests
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Generate social image
+        working-directory: tests
+        run: npm run og
+      - name: Commit regenerated image to review branch
+        run: |
+          git add public/og-image.png
+          if git diff --cached --quiet; then
+            echo "OG image already matches the SVG source."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate BusinessRight social sharing PNG"
+          git push origin HEAD:rebrand/businessright
