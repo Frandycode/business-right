@@ -204,7 +204,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     out(await page.locator(".card h3:text-is('Texas Alcoholic Beverage Commission')").count() === 0, "TABC is hidden for software");
     const fresh = await page.$$eval(".group .fresh", f => f.map(x => x.textContent));
     out(fresh.length === 2 && fresh.every(f => f.includes("Last verified: October 2026") && f.includes("Report outdated info")), "Dallas and Texas groups show Last verified + report link");
-    const mail = await page.$eval(".group .fresh a", a => a.map(x => ({pathname: new URL(x.href).pathname, state: new URL(x.href).searchParams.get("state")})));
+    const mail = await page.$$eval(".group .fresh a", a => a.map(x => ({pathname: new URL(x.href).pathname, state: new URL(x.href).searchParams.get("state")})));
     out(mail.length > 0 && mail[0].pathname === "/report/" && mail[0].state === "Texas", "Report link opens contextual form for Texas");
     await clean(page, "Groups"); await ctx.close();
   }
