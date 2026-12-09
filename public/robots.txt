@@ -5,4 +5,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://strikeright.app/sitemap.xml
+Sitemap: https://businessright.app/sitemap.xml

@@ -9,7 +9,7 @@ Project: BusinessRight — repository guide
 
 BusinessRight is a free, multi-page guide to starting a business in any U.S. state. It provides a tailored checklist, state LLC fees and requirements, sales-tax nexus guidance, business resources, letter templates and funding information in English and Spanish. Choices, checkmarks and letter drafts are saved in the visitor's browser.
 
-Live site: **https://strikeright.app**
+Primary domain: **https://businessright.app** (configure and verify Cloudflare deployment before public cutover)
 
 ## Project layout
 
@@ -92,7 +92,7 @@ From the project root, after installing the test/tooling dependencies:
 npx --prefix tests --no-install wrangler deploy --dry-run --config wrangler.jsonc
 ```
 
-Cloudflare Workers Builds is connected to `Frandycode/strike_right`, with `main` as the production branch and `/` as the root directory. Leave the build command empty and use `npx wrangler deploy` as the production deploy command. Preview builds run through Workers Builds using `npx wrangler preview`, with preview URLs enabled; `"previews": {}` in `wrangler.jsonc` enables the preview configuration. Keep `strikeright.app` attached to the existing Worker.
+Cloudflare Workers Builds is connected to `Frandycode/strike_right`, with `main` as the production branch and `/` as the root directory. Leave the build command empty and use `npx wrangler deploy` as the production deploy command. Preview builds run through Workers Builds using `npx wrangler preview`, with preview URLs enabled; `"previews": {}` in `wrangler.jsonc` enables the preview configuration. Attach `businessright.app` to the existing Worker and verify HTTPS + paths before changing production DNS/routing. Retain `strikeright.app` until redirects are active.
 
 The GitHub Actions workflow runs tests on every pull request and push to `main`, and uploads `tests/results/run.txt` as an artifact even if tests fail. It does not deploy and requires no Cloudflare secrets. Workers Builds authenticates deployments with a dedicated Workers Builds API token configured in Cloudflare.
 
@@ -118,4 +118,4 @@ BusinessRight created by Frandy Slueue, a production of CodeBreeder LLC.
 
 ## Rebranding note
 
-The public-facing app is **BusinessRight** (formerly Strike Right). The legacy domain `strikeright.app`, Cloudflare Worker identifier `strike-right`, and GitHub repository path are retained during migration to avoid disrupting production. Update the canonical domain and deploy configuration after confirming the final BusinessRight hostname and configuring redirects. The browser's existing language/local-storage keys are deliberately preserved for compatibility.
+The public-facing app is **BusinessRight** (formerly Strike Right). The legacy domain `strikeright.app`, Cloudflare Worker identifier `strike-right`, and GitHub repository path are retained during migration to avoid disrupting production. The new canonical domain is `businessright.app`; HTML metadata, sitemap, robots.txt and test URL expectations now use it. Configure the production hostname in Cloudflare and add path/query-preserving 301/308 redirects from `strikeright.app` only after the new hostname is serving successfully. The browser's existing language/local-storage keys are deliberately preserved for compatibility.

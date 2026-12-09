@@ -349,7 +349,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     const same = esLabels.filter((l, i) => l === enLabels[i]);
     eq(same.length, 0, `Every checklist item is translated${same.length ? " — " + same.join(" | ") : ""}`);
     out(page.url().includes("lang=es"), "URL carries lang=es");
-    out((await page.getAttribute('link[rel="canonical"]', "href")) === "https://strikeright.app/checklist/?lang=es", "Canonical points to this page's Spanish URL");
+    out((await page.getAttribute('link[rel="canonical"]', "href")) === "https://businessright.app/checklist/?lang=es", "Canonical points to this page's Spanish URL");
     await go(page, "/");
     eq(await txt(page, "h1"), "Empiece su negocio de la manera correcta", "Spanish persists to the next page (Home)");
     eq(await page.$eval("#btype option[value=food]", o => o.textContent), "Alimentos o bebidas", "Business types are Spanish");
@@ -473,11 +473,11 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
         hl: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.hreflang + "=" + l.href).join(" "), ogu: document.querySelector('meta[property="og:url"]').content, ogt: document.querySelector('meta[property="og:title"]').content,
         og: document.querySelector('meta[property="og:image"]').content, tw: document.querySelector('meta[name="twitter:card"]').content, twt: document.querySelector('meta[name="twitter:title"]').content,
         icon: document.querySelector('link[rel=icon]').getAttribute("href"), inline: [...document.scripts].filter(s => !s.src).length, beacon: !!document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]') }));
-      const url = "https://strikeright.app" + p;
+      const url = "https://businessright.app" + p;
       eq(h.title, want[p], `${p}: own <title>`); titles.add(h.title);
       out(h.desc.length > 60 && h.canon === url && h.ogu === url && h.ogt === h.title && h.twt === h.title, `${p}: description, canonical, og:url and titles`);
       eq(h.hl, `en=${url} es=${url}?lang=es x-default=${url}`, `${p}: hreflang`);
-      out(h.og === "https://strikeright.app/og-image.png" && h.tw === "summary_large_image" && h.icon === "/favicon.svg" && h.inline === 0 && h.beacon, `${p}: OG image, Twitter card, favicon file, no inline scripts, analytics beacon`);
+      out(h.og === "https://businessright.app/og-image.png" && h.tw === "summary_large_image" && h.icon === "/favicon.svg" && h.inline === 0 && h.beacon, `${p}: OG image, Twitter card, favicon file, no inline scripts, analytics beacon`);
     }
     eq(titles.size, PAGES.length, "Every page has a unique title");
     const js = fs.readdirSync(path.join(PUBLIC, "js")).filter(f => f.endsWith(".js")).map(f => "/js/" + f).concat(fs.readdirSync(path.join(PUBLIC, "js", "es")).map(f => "/js/es/" + f));
@@ -485,8 +485,8 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
       const r = await page.request.get(BASE + p); out(r.ok() && (r.headers()["content-type"] || "").includes(type), `${p} served as ${type}`);
     }
     const sm = await (await page.request.get(BASE + "/sitemap.xml")).text();
-    out(PAGES.every(p => sm.includes(`<loc>https://strikeright.app${p}</loc>`) && sm.includes(`<loc>https://strikeright.app${p}?lang=es</loc>`)), "Sitemap lists every page in both languages");
-    out((await (await page.request.get(BASE + "/robots.txt")).text()).includes("Sitemap: https://strikeright.app/sitemap.xml"), "robots.txt points to the sitemap");
+    out(PAGES.every(p => sm.includes(`<loc>https://businessright.app${p}</loc>`) && sm.includes(`<loc>https://businessright.app${p}?lang=es</loc>`)), "Sitemap lists every page in both languages");
+    out((await (await page.request.get(BASE + "/robots.txt")).text()).includes("Sitemap: https://businessright.app/sitemap.xml"), "robots.txt points to the sitemap");
     for (const p of PAGES) {
       const h = (await page.request.get(BASE + p)).headers();
       out(h["strict-transport-security"] === "max-age=31536000; includeSubDomains" && h["x-content-type-options"] === "nosniff" && h["x-frame-options"] === "DENY" && h["referrer-policy"] === "strict-origin-when-cross-origin" && h["permissions-policy"] === "camera=(), microphone=(), geolocation=(), payment=()" && /default-src 'self'/.test(h["content-security-policy"]) && /frame-ancestors 'none'/.test(h["content-security-policy"]), `${p}: security headers`);
