@@ -4,7 +4,7 @@
 // Project: BusinessRight — Cloudflare Workers static assets config
 {
   "$schema": "./tests/node_modules/wrangler/config-schema.json",
-  "name": "businessright",
+  "name": "business-right",
   "compatibility_date": "2025-10-01",
   "previews": {},
   "assets": {
