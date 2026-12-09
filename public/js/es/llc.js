@@ -2,7 +2,7 @@
    Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
    Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
    Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-   Project: Strike Right — Spanish (Español): LLC page text
+   Project: BusinessRight — Spanish (Español): LLC page text
 */
 (function(E){
 "use strict";

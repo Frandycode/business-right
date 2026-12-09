@@ -2,7 +2,7 @@
    Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
    Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
    Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-   Project: Strike Right — Home page: overall progress and live status on the Start here cards
+   Project: BusinessRight — Home page: overall progress and live status on the Start here cards
 */
 (function(SR){
 "use strict";

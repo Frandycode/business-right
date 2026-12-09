@@ -2,7 +2,7 @@
    Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
    Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
    Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-   Project: Strike Right — Spanish (Español): shared interface text, business types, LLC rows
+   Project: BusinessRight — Spanish (Español): shared interface text, business types, LLC rows
 */
 /* Proper names, agency names, form names and URLs stay in English; the Spanish term follows in parentheses where it helps.
    Page files (js/es/*.js) add their own text to window.SR_ES. */
@@ -72,7 +72,7 @@ const html={
   "nv.home":"Inicio","nv.selling":"Vender","nv.lettersShort":"Cartas","nv.guides":"Guías",
   "skip":"Saltar al contenido","mn.menu":"Menú","pp.title":"Su negocio","pp.note":"Los cambios se aplican de inmediato en todas las páginas. Solo se guardan en este navegador.","pp.done":"Listo","pp.edit":"Editar",
   "pg.prev":"← Anterior","pg.next":"Siguiente →",
-  "t.home":"Strike Right · Empiece su negocio de la manera correcta","t.checklist":"Lista para empezar · Strike Right","t.help":"Ayuda gratuita · Strike Right","t.llc":"LLC por estado · Strike Right","t.selling":"Vender en otros estados · Strike Right","t.grow":"Darse a conocer · Strike Right","t.letters":"Cartas · Strike Right","t.guides":"Guías · Strike Right","t.about":"Acerca de · Strike Right","t.404":"Página no encontrada · Strike Right",
+  "t.home":"BusinessRight · Empiece su negocio de la manera correcta","t.checklist":"Lista para empezar · BusinessRight","t.help":"Ayuda gratuita · BusinessRight","t.llc":"LLC por estado · BusinessRight","t.selling":"Vender en otros estados · BusinessRight","t.grow":"Darse a conocer · BusinessRight","t.letters":"Cartas · BusinessRight","t.guides":"Guías · BusinessRight","t.about":"Acerca de · BusinessRight","t.404":"Página no encontrada · BusinessRight",
   "hm.progK":"Su progreso","hm.continue":"Continuar la lista →","hm.startK":"Empiece aquí",
   "cd.checklist.k":"Paso a paso","cd.checklist.h":"Lista","cd.checklist.p":"Seis pasos, de la ayuda gratuita al lanzamiento, adaptados a usted.",
   "cd.help.k":"Sin costo","cd.help.h":"Ayuda gratuita","cd.help.p":"Asesores, mentores y programas según su negocio.",
@@ -81,11 +81,11 @@ const html={
   "cd.grow.k":"Primeros clientes","cd.grow.h":"Darse a conocer","cd.grow.p":"Pruebas piloto, ofertas, promociones y reglas de mercadeo.",
   "cd.letters.k":"Listas para enviar","cd.letters.h":"Cartas","cd.letters.p":"Siete cartas comerciales completadas con sus datos.",
   "cd.guides.k":"Decidir","cd.guides.h":"Guías","cd.guides.p":"Estructuras de negocio, escalera de financiamiento y respuestas claras.",
-  "cd.about.k":"Acerca de","cd.about.h":"Acerca de y privacidad","cd.about.p":"Quién hace Strike Right y qué se queda en su navegador.",
+  "cd.about.k":"Acerca de","cd.about.h":"Acerca de y privacidad","cd.about.p":"Quién hace BusinessRight y qué se queda en su navegador.",
   "nf.kicker":"Error 404","nf.h1":"No encontramos esa página","nf.lead":"Puede que el enlace sea antiguo o tenga un error. Empiece desde el inicio o elija una sección.","nf.home":"Ir al inicio"
 };
 const attr={
-  "a.home":"Strike Right, inicio","a.lang":"Idioma","a.theme":"Tema de color","a.picker":"Adapte esta guía","a.sections":"Secciones","a.reach":"Dónde venderá","a.tabs":"Temas para darse a conocer","a.top":"Volver arriba","a.llcTable":"Requisitos de LLC, todos los estados","a.structTable":"Estructuras de negocio comparadas",
+  "a.home":"BusinessRight, inicio","a.lang":"Idioma","a.theme":"Tema de color","a.picker":"Adapte esta guía","a.sections":"Secciones","a.reach":"Dónde venderá","a.tabs":"Temas para darse a conocer","a.top":"Volver arriba","a.llcTable":"Requisitos de LLC, todos los estados","a.structTable":"Estructuras de negocio comparadas",
   "ft.guide":"Guía","ft.official":"Recursos oficiales",
   "ph.zip":"p. ej., 75201","ph.city":"p. ej., Springfield","ph.filter":"Filtrar estados…","ph.title":"Fundador(a)","ph.what":"p. ej., una aplicación de citas que reduce las ausencias en clínicas pequeñas",
   "a.main":"Principal","a.crumbs":"Ruta de navegación","a.pager":"Páginas anterior y siguiente","a.jump":"En esta página","pp.close":"Cerrar","mn.menu":"Menú"

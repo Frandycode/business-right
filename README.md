@@ -2,14 +2,14 @@
 Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
 Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
 Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-Project: Strike Right — repository guide
+Project: BusinessRight — repository guide
 -->
 
-# Strike Right
+# BusinessRight
 
-Strike Right is a free, multi-page guide to starting a business in any U.S. state. It provides a tailored checklist, state LLC fees and requirements, sales-tax nexus guidance, business resources, letter templates and funding information in English and Spanish. Choices, checkmarks and letter drafts are saved in the visitor's browser.
+BusinessRight is a free, multi-page guide to starting a business in any U.S. state. It provides a tailored checklist, state LLC fees and requirements, sales-tax nexus guidance, business resources, letter templates and funding information in English and Spanish. Choices, checkmarks and letter drafts are saved in the visitor's browser.
 
-Live site: **https://strikeright.app**
+Primary domain: **https://businessright.app** (bound to the existing `business-right` Cloudflare Worker)
 
 ## Project layout
 
@@ -84,7 +84,7 @@ This check expects the site to be unavailable and verifies that `test:log` fails
 
 Deployed automatically from main via Cloudflare Workers Builds.
 
-`wrangler.jsonc` configures the existing Cloudflare Worker named `strike-right` to serve only `public/`. There is no site compilation step. Tests, logs and repository documentation are outside the deployment directory.
+`wrangler.jsonc` configures the existing Cloudflare Worker named `business-right` to serve only `public/`. There is no site compilation step. Tests, logs and repository documentation are outside the deployment directory.
 
 From the project root, after installing the test/tooling dependencies:
 
@@ -92,7 +92,7 @@ From the project root, after installing the test/tooling dependencies:
 npx --prefix tests --no-install wrangler deploy --dry-run --config wrangler.jsonc
 ```
 
-Cloudflare Workers Builds is connected to `Frandycode/strike_right`, with `main` as the production branch and `/` as the root directory. Leave the build command empty and use `npx wrangler deploy` as the production deploy command. Preview builds run through Workers Builds using `npx wrangler preview`, with preview URLs enabled; `"previews": {}` in `wrangler.jsonc` enables the preview configuration. Keep `strikeright.app` attached to the existing Worker.
+Cloudflare Workers Builds is connected to the repository under its current GitHub path, with `main` as the production branch and `/` as the root directory. Leave the build command empty and use `npx wrangler deploy` as the production deploy command. Preview builds run through Workers Builds using `npx wrangler preview`, with preview URLs enabled; `"previews": {}` in `wrangler.jsonc` enables the preview configuration. Connect `businessright.app` to the intended Worker and verify HTTPS, static assets, and all page routes. Other domains are not part of this app's configuration.
 
 The GitHub Actions workflow runs tests on every pull request and push to `main`, and uploads `tests/results/run.txt` as an artifact even if tests fail. It does not deploy and requires no Cloudflare secrets. Workers Builds authenticates deployments with a dedicated Workers Builds API token configured in Cloudflare.
 
@@ -108,10 +108,14 @@ Protect `main` by requiring a pull request and the `Tests` status check, and blo
 
 ## License
 
-The source code is licensed under the [MIT License](LICENSE). The Strike Right name and step-check logo are not licensed for reuse.
+The source code is licensed under the [MIT License](LICENSE). The BusinessRight name and step-check logo are not licensed for reuse.
 
 ## Credits
 
-Strike Right created by Frandy Slueue, a production of CodeBreeder LLC.
+BusinessRight created by Frandy Slueue, a production of CodeBreeder LLC.
 
 © 2026 CodeBreeder LLC. All Rights Reserved.
+
+## Rebranding note
+
+The public-facing app is **BusinessRight**. Its sole designated public domain is **`businessright.app`**, reflected in page metadata, sitemap, robots.txt and tests. The previously used domain belongs to a separate, currently unused project. It must not redirect to BusinessRight or be associated with this application. The current GitHub repository path still reflects its historic name. The Cloudflare Worker remains named `business-right` to match its existing production deployment; the browser language key is now `businessright-lang`.

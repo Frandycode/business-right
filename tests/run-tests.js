@@ -2,7 +2,7 @@
    Author: Frandy Slueue | Alias: CodeBreeder | Title: Software Engineering · DevOps Security · IT Ops
    Portfolio: https://frandycode.dev | GitHub: https://github.com/frandycode
    Email: frandyslueue@gmail.com | Location: Tulsa, OK & Dallas, TX (Central Time)
-   Project: Strike Right — headless browser tests for the multi-page site (Playwright + axe)
+   Project: BusinessRight — headless browser tests for the multi-page site (Playwright + axe)
 
    Needs: npm install (in tests/), and the site served by wrangler:
      cd .. && tests/node_modules/.bin/wrangler dev --config wrangler.jsonc --port 8787
@@ -343,13 +343,13 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     const enLabels = await page.$$eval(".item label", l => l.map(x => x.textContent));
     await page.click('[data-lang-set="es"]');
     eq(await page.getAttribute("html", "lang"), "es", "html lang is es");
-    eq(await page.title(), "Lista para empezar · Strike Right", "Page title is Spanish");
+    eq(await page.title(), "Lista para empezar · BusinessRight", "Page title is Spanish");
     eq(JSON.stringify(await ids(page)), JSON.stringify(enIds), "Same checklist items in Spanish");
     const esLabels = await page.$$eval(".item label", l => l.map(x => x.textContent));
     const same = esLabels.filter((l, i) => l === enLabels[i]);
     eq(same.length, 0, `Every checklist item is translated${same.length ? " — " + same.join(" | ") : ""}`);
     out(page.url().includes("lang=es"), "URL carries lang=es");
-    out((await page.getAttribute('link[rel="canonical"]', "href")) === "https://strikeright.app/checklist/?lang=es", "Canonical points to this page's Spanish URL");
+    out((await page.getAttribute('link[rel="canonical"]', "href")) === "https://businessright.app/checklist/?lang=es", "Canonical points to this page's Spanish URL");
     await go(page, "/");
     eq(await txt(page, "h1"), "Empiece su negocio de la manera correcta", "Spanish persists to the next page (Home)");
     eq(await page.$eval("#btype option[value=food]", o => o.textContent), "Alimentos o bebidas", "Business types are Spanish");
@@ -375,7 +375,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     await page.reload({ waitUntil: "networkidle" });
     eq(await page.getAttribute("html", "lang"), "es", "Spanish persists after reload");
     await page.click('[data-lang-set="en"]');
-    eq(await txt(page, "h1"), "About Strike Right", "Back to English");
+    eq(await txt(page, "h1"), "About BusinessRight", "Back to English");
     out(!page.url().includes("lang="), "lang removed from URL in English");
     await clean(page, "Language"); await ctx.close();
     const fresh = await open(browser, { url: "/guides/?lang=es" });
@@ -466,18 +466,18 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
   {
     const { ctx, page } = await open(browser);
     const titles = new Set();
-    const want = { "/": "Strike Right · Start your business the right way", "/checklist/": "Starting checklist · Strike Right", "/help/": "Free help · Strike Right", "/llc/": "LLC by state · Strike Right", "/selling/": "Selling across states · Strike Right", "/grow/": "Get known · Strike Right", "/letters/": "Letters · Strike Right", "/guides/": "Guides · Strike Right", "/about/": "About · Strike Right" };
+    const want = { "/": "BusinessRight · Start your business the right way", "/checklist/": "Starting checklist · BusinessRight", "/help/": "Free help · BusinessRight", "/llc/": "LLC by state · BusinessRight", "/selling/": "Selling across states · BusinessRight", "/grow/": "Get known · BusinessRight", "/letters/": "Letters · BusinessRight", "/guides/": "Guides · BusinessRight", "/about/": "About · BusinessRight" };
     for (const p of PAGES) {
       await go(page, p);
       const h = await page.evaluate(() => ({ title: document.title, desc: document.querySelector('meta[name=description]').content, canon: document.querySelector('link[rel=canonical]').href,
         hl: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.hreflang + "=" + l.href).join(" "), ogu: document.querySelector('meta[property="og:url"]').content, ogt: document.querySelector('meta[property="og:title"]').content,
         og: document.querySelector('meta[property="og:image"]').content, tw: document.querySelector('meta[name="twitter:card"]').content, twt: document.querySelector('meta[name="twitter:title"]').content,
         icon: document.querySelector('link[rel=icon]').getAttribute("href"), inline: [...document.scripts].filter(s => !s.src).length, beacon: !!document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]') }));
-      const url = "https://strikeright.app" + p;
+      const url = "https://businessright.app" + p;
       eq(h.title, want[p], `${p}: own <title>`); titles.add(h.title);
       out(h.desc.length > 60 && h.canon === url && h.ogu === url && h.ogt === h.title && h.twt === h.title, `${p}: description, canonical, og:url and titles`);
       eq(h.hl, `en=${url} es=${url}?lang=es x-default=${url}`, `${p}: hreflang`);
-      out(h.og === "https://strikeright.app/og-image.png" && h.tw === "summary_large_image" && h.icon === "/favicon.svg" && h.inline === 0 && h.beacon, `${p}: OG image, Twitter card, favicon file, no inline scripts, analytics beacon`);
+      out(h.og === "https://businessright.app/og-image.png" && h.tw === "summary_large_image" && h.icon === "/favicon.svg" && h.inline === 0 && h.beacon, `${p}: OG image, Twitter card, favicon file, no inline scripts, analytics beacon`);
     }
     eq(titles.size, PAGES.length, "Every page has a unique title");
     const js = fs.readdirSync(path.join(PUBLIC, "js")).filter(f => f.endsWith(".js")).map(f => "/js/" + f).concat(fs.readdirSync(path.join(PUBLIC, "js", "es")).map(f => "/js/es/" + f));
@@ -485,8 +485,8 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
       const r = await page.request.get(BASE + p); out(r.ok() && (r.headers()["content-type"] || "").includes(type), `${p} served as ${type}`);
     }
     const sm = await (await page.request.get(BASE + "/sitemap.xml")).text();
-    out(PAGES.every(p => sm.includes(`<loc>https://strikeright.app${p}</loc>`) && sm.includes(`<loc>https://strikeright.app${p}?lang=es</loc>`)), "Sitemap lists every page in both languages");
-    out((await (await page.request.get(BASE + "/robots.txt")).text()).includes("Sitemap: https://strikeright.app/sitemap.xml"), "robots.txt points to the sitemap");
+    out(PAGES.every(p => sm.includes(`<loc>https://businessright.app${p}</loc>`) && sm.includes(`<loc>https://businessright.app${p}?lang=es</loc>`)), "Sitemap lists every page in both languages");
+    out((await (await page.request.get(BASE + "/robots.txt")).text()).includes("Sitemap: https://businessright.app/sitemap.xml"), "robots.txt points to the sitemap");
     for (const p of PAGES) {
       const h = (await page.request.get(BASE + p)).headers();
       out(h["strict-transport-security"] === "max-age=31536000; includeSubDomains" && h["x-content-type-options"] === "nosniff" && h["x-frame-options"] === "DENY" && h["referrer-policy"] === "strict-origin-when-cross-origin" && h["permissions-policy"] === "camera=(), microphone=(), geolocation=(), payment=()" && /default-src 'self'/.test(h["content-security-policy"]) && /frame-ancestors 'none'/.test(h["content-security-policy"]), `${p}: security headers`);
@@ -835,7 +835,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     const r = await page.goto(BASE + "/no/such/page", { waitUntil: "networkidle" });
     eq(r.status(), 404, "Unknown paths return HTTP 404");
     const d = await page.evaluate(() => ({ title: document.title, h1: document.querySelector("h1").textContent, home: !!document.querySelector('main a.btn[href="/"]'), robots: document.querySelector('meta[name=robots]').content, nav: !!document.querySelector("#navlinks"), foot: !!document.querySelector("footer .credits") }));
-    out(d.title === "Page not found · Strike Right" && d.h1 === "We couldn't find that page" && d.home && d.robots === "noindex" && d.nav && d.foot, "404 page uses the site design, links home and is noindex");
+    out(d.title === "Page not found · BusinessRight" && d.h1 === "We couldn't find that page" && d.home && d.robots === "noindex" && d.nav && d.foot, "404 page uses the site design, links home and is noindex");
     await clean(page, "404"); await ctx.close();
   }
 
@@ -871,7 +871,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
   /* 32. Language persists across pages when it came from ?lang= (fresh browser, real link clicks) */
   {
     const { ctx, page } = await open(browser, { url: "/llc/?lang=es" });
-    const isEs = async where => { const r = await page.evaluate(() => ({ lang: document.documentElement.lang, nav: document.querySelector('#navlinks a[href="/help/"]').textContent, stored: localStorage.getItem("strike-right-lang") }));
+    const isEs = async where => { const r = await page.evaluate(() => ({ lang: document.documentElement.lang, nav: document.querySelector('#navlinks a[href="/help/"]').textContent, stored: localStorage.getItem("businessright-lang") }));
       out(r.lang === "es" && r.nav === "Ayuda gratuita" && r.stored === "es", `Spanish persists: ${where} (${new URL(page.url()).pathname})`); };
     await isEs("start at /llc/?lang=es");
     await page.click('#navlinks a[href="/help/"]'); await page.waitForURL(/\/help\//); await page.waitForLoadState("networkidle"); await isEs("nav link to Free help");
@@ -881,13 +881,13 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     await page.click('.start-grid a[href="/letters/"]'); await page.waitForURL(/\/letters\//); await page.waitForLoadState("networkidle"); await isEs("Home card to Letters");
     await page.click('footer a[href="/guides/"]'); await page.waitForURL(/\/guides\//); await page.waitForLoadState("networkidle"); await isEs("footer link to Guides");
     await go(page, "/selling/?lang=en");
-    const isEn = async where => { const r = await page.evaluate(() => ({ lang: document.documentElement.lang, nav: document.querySelector('#navlinks a[href="/help/"]').textContent, stored: localStorage.getItem("strike-right-lang") }));
+    const isEn = async where => { const r = await page.evaluate(() => ({ lang: document.documentElement.lang, nav: document.querySelector('#navlinks a[href="/help/"]').textContent, stored: localStorage.getItem("businessright-lang") }));
       out(r.lang === "en" && r.nav === "Free help" && r.stored === "en", `English persists: ${where} (${new URL(page.url()).pathname})`); };
     await isEn("?lang=en switches back");
     await page.click('#navlinks a[href="/checklist/"]'); await page.waitForURL(/\/checklist\//); await page.waitForLoadState("networkidle"); await isEn("nav link after ?lang=en");
     await page.click(".pager a.next"); await page.waitForURL(/\/help\//); await page.waitForLoadState("networkidle"); await isEn("next card after ?lang=en");
     await go(page, "/about/?lang=fr");
-    eq(await page.evaluate(() => [document.documentElement.lang, localStorage.getItem("strike-right-lang")].join(",")), "en,en", "An unsupported ?lang= is ignored and doesn't change the saved choice");
+    eq(await page.evaluate(() => [document.documentElement.lang, localStorage.getItem("businessright-lang")].join(",")), "en,en", "An unsupported ?lang= is ignored and doesn't change the saved choice");
     await clean(page, "Language persistence"); await ctx.close();
   }
 

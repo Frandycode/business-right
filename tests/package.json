@@ -1,13 +1,14 @@
 {
-  "name": "strike-right-tests",
+  "name": "businessright-tests",
   "private": true,
-  "description": "Strike Right test and build tooling (never deployed)",
+  "description": "BusinessRight test and build tooling (never deployed)",
   "scripts": {
     "og": "node tools/render-og.js",
     "test": "node run-tests.js",
     "serve": "wrangler dev --config ../wrangler.jsonc --port 8787",
     "test:log": "node run-tests.js --log results/run.txt",
-    "test:exitcheck": "node check-exit-code.js"
+    "test:exitcheck": "node check-exit-code.js",
+    "test:brand": "node check-brand-name.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
