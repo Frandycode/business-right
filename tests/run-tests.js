@@ -204,8 +204,8 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     out(await page.locator(".card h3:text-is('Texas Alcoholic Beverage Commission')").count() === 0, "TABC is hidden for software");
     const fresh = await page.$$eval(".group .fresh", f => f.map(x => x.textContent));
     out(fresh.length === 2 && fresh.every(f => f.includes("Last verified: October 2026") && f.includes("Report outdated info")), "Dallas and Texas groups show Last verified + report link");
-    const mail = await page.$$eval(".group .fresh a", a => a.map(x => decodeURIComponent(x.href)));
-    out(mail[0].startsWith("mailto:frandyslueue@gmail.com?subject=Outdated info: Free help – Dallas area (Texas)"), "Report link subject names the section and state");
+    const mail = await page.$eval(".group .fresh a", a => a.map(x => new URL(x.href)));
+    out(mail.length > 0 && mail[0].pathname === "/report/" && mail[0].searchParams.get("state") === "Texas", "Report link opens contextual form for Texas");
     await clean(page, "Groups"); await ctx.close();
   }
 
@@ -230,7 +230,7 @@ const clean = async (p, m) => { const csp = await p.evaluate(() => window.__csp)
     const card = await txt(page, "#llcCard");
     out(card.includes("Certificate of Formation") && card.includes("$300") && card.includes("$500,000 in sales"), "LLC card shows Texas document, fee and nexus");
     const fresh = await txt(page, '[data-fresh="llc"]');
-    out(fresh.includes("Last verified: October 2026") && fresh.includes("frandyslueue@gmail.com"), "LLC section shows Last verified and the report address");
+    out(fresh.includes("Last verified: October 2026") && fresh.includes("Report outdated info"), "LLC section shows Last verified and the report address");
     await page.click("#llc summary");
     const first = () => page.$eval("#llcTable tbody tr th", t => t.textContent);
     eq(await first(), "Alabama", "Table starts sorted by state");

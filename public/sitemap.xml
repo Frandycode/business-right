@@ -132,4 +132,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://businessright.app/about/?lang=es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://businessright.app/about/"/>
   </url>
+  <url>
+    <loc>https://businessright.app/report/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://businessright.app/report/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://businessright.app/report/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://businessright.app/report/"/>
+  </url>
+  <url>
+    <loc>https://businessright.app/report/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://businessright.app/report/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://businessright.app/report/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://businessright.app/report/"/>
+  </url>
 </urlset>

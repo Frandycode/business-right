@@ -55,7 +55,7 @@ form.addEventListener("submit",e=>{
  $("reportSource").setCustomValidity("");
  const body=entries.map((v,i)=>t.labels[i]+": "+(v||"—")).join("\n\n");
  const subject=t.subject+" — "+entries[0];
- const link="mailto:"+encodeURIComponent(EMAIL)+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+ const link="mailto:"+EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
  lastUrl=link;
  $("reportTo").textContent=EMAIL;
  $("reportCopy").value=subject+"\n\n"+body;

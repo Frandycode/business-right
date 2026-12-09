@@ -94,10 +94,12 @@ const u=(k,...a)=>{const src=es()&&ES.ui[k]!==undefined?ES.ui[k]:UI[k];return ty
 const TY=k=>es()?ES.TYPES[k]:TYPES[k],SH=k=>es()?ES.SHORT[k]:SHORT[k];
 const locale=()=>LANG==="es"?"es-US":"en-US";
 function monthText(ym){const [y,m]=ym.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString(locale(),{month:"long",year:"numeric"})}
-/* "Last verified" line with a mailto link. Subjects stay in English so reports are easy to sort. */
+/* "Last verified" line opens a context-aware report page. */
 function freshHTML(section,key,state){
-  const subj=`Outdated info: ${section}${state?" ("+state+")":""}${LANG==="es"?" [ES]":""}`;
-  return `<span>${u("verified")} <span class="when">${monthText(VERIFIED[key])}</span></span><a href="mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(subj)}">${u("report")}</a><span class="addr">${REPORT_EMAIL}</span>`;
+  const params=new URLSearchParams({page:location.origin+location.pathname,section});
+  if(state)params.set("state",state);
+  if(LANG==="es")params.set("lang","es");
+  return `<span>${u("verified")} <span class="when">${monthText(VERIFIED[key])}</span></span><a href="/report/?${params.toString()}">${u("report")}</a>`;
 }
 
 /* ---------- Shareable plan links (work on every page; each page keeps its own path) ---------- */
