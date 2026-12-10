@@ -1,0 +1,37 @@
+// STAGING TEMPLATE ONLY — not an active deployment config.
+// Copy this file to a private staging config after creating the resources.
+// NEVER point a staging config to the existing "business-right" Worker.
+// Do not commit credentials; set TURNSTILE_SECRET using Wrangler secret commands.
+{
+  "$schema": "./tests/node_modules/wrangler/config-schema.json",
+  "name": "businessright-reports-staging",
+  "workers_dev": false,
+  "preview_urls": false,
+  "main": "./server/report-worker.mjs",
+  "compatibility_date": "2025-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*", "/admin/reports", "/admin/reports/*"]
+  },
+  "d1_databases": [{
+    "binding": "REPORTS_DB",
+    "database_name": "businessright-reports-staging",
+    "database_id": "REPLACE_WITH_STAGING_D1_DATABASE_UUID",
+    "migrations_dir": "db/migrations"
+  }],
+  "ratelimits": [{
+    "name": "REPORTS_RATE_LIMITER",
+    "namespace_id": "REPLACE_WITH_UNIQUE_POSITIVE_INTEGER",
+    "simple": {"limit": 5, "period": 60}
+  }],
+  "vars": {
+    "REPORTS_EXPECTED_ORIGIN": "https://REPLACE_WITH_STAGING_HOSTNAME",
+    "REPORTS_EXPECTED_HOSTNAME": "REPLACE_WITH_STAGING_HOSTNAME",
+    "ACCESS_TEAM_DOMAIN": "REPLACE_WITH_ACCESS_TEAM.cloudflareaccess.com",
+    "ACCESS_APP_AUD": "REPLACE_WITH_ACCESS_APPLICATION_AUDIENCE_TAG",
+    "REPORT_MODERATOR_EMAILS": "REPLACE_WITH_APPROVED_REVIEWER_EMAILS"
+  }
+}
